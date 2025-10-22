@@ -11,5 +11,5 @@ public interface ICRUD {
 
     <T> void delete(T entity);
 
-    <T> T findById(Class<T> clazz, Object id);
+    <T> T findById(Integer id, Class<T> clazz);
 }

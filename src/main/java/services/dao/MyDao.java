@@ -37,7 +37,7 @@ public class MyDao implements ICRUD {
     }
 
     @Override
-    public <T> void Update(T entity) {
+    public <T> void update(T entity) {
         EntityManager em = JPAConexion.getEntityManager();
         try {
             em.getTransaction().begin();
@@ -67,7 +67,7 @@ public class MyDao implements ICRUD {
     }
 
     @Override
-    public <T> T findById(Class<T> clazz, Object id) {
+    public <T> T findById(Integer id, Class<T> clazz) {
         EntityManager em = JPAConexion.getEntityManager();
         try {
             T entity = em.find(clazz, id);
