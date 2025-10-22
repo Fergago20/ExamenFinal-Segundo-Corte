@@ -66,5 +66,17 @@ public class MyDao implements ICRUD {
         }
     }
 
-
+    @Override
+    public <T> T findById(Class<T> clazz, Object id) {
+        EntityManager em = JPAConexion.getEntityManager();
+        try {
+            T entity = em.find(clazz, id);
+            return entity;
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        } finally {
+            em.close();
+        }
+        return null;
+    }
 }
