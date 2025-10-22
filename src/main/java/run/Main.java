@@ -38,5 +38,11 @@ public class Main {
         dao.delete(a);
     }
 
-
+    public  static void main(String[] args) {
+        insertarAutor();
+        listarAutores();
+        editarAutor(1);
+        eliminarAutor(2);
+        listarAutores();
+    }
 }
