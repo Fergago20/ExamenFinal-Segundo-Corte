@@ -19,5 +19,52 @@ public class MyDao implements ICRUD {
         }catch(Exception ex) {ex.printStackTrace();}
 
         finally {em.close();}
+        return null;
     }
+    @Override
+    public <T> void insert(T entity) {
+        EntityManager em = JPAConexion.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            em.persist(entity);
+            em.getTransaction().commit();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            em.getTransaction().rollback();
+        } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public <T> void Update(T entity) {
+        EntityManager em = JPAConexion.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            em.merge(entity);
+            em.getTransaction().commit();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            em.getTransaction().rollback();
+        } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public <T> void delete(T entity) {
+        EntityManager em = JPAConexion.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            em.remove(em.merge(entity));
+            em.getTransaction().commit();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            em.getTransaction().rollback();
+        } finally {
+            em.close();
+        }
+    }
+
+
 }
